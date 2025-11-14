@@ -1,0 +1,77 @@
+% ===========================
+% Packages
+% ===========================
+\usepackage{setspace}
+\usepackage[noindentafter,explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage{titling}
+\usepackage{graphicx}
+
+% ===========================
+% Line spacing & paragraph formatting
+% ===========================
+\onehalfspacing
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.5em}
+\setlist[itemize,enumerate,description]{nosep}
+
+% ===========================
+% Section formatting
+% ===========================
+\titleformat{\section}{\normalfont\upshape\bfseries}{\thesection}{0.5em}{\MakeUppercase{#1}}
+\titlespacing{\section}{0pt}{3pt}{0pt}
+
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{#1}
+\titlespacing{\subsection}{0pt}{0em}{0em}
+
+\titleformat{\subsubsection}{\normalfont\itshape\bfseries}{\thesubsubsection}{0.5em}{#1}
+\titlespacing{\subsubsection}{0pt}{0em}{0em}
+
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{\theparagraph}{0.5em}{\underline{#1}}
+\titlespacing{\paragraph}{0pt}{0em}{0em}
+
+% ===========================
+% Custom title page
+% ===========================
+\makeatletter
+\renewcommand\maketitle{
+  \begin{titlepage}
+    \begin{center}
+      \vspace*{4cm}
+      {\fontsize{14.5pt}{11pt}\selectfont \textbf{
+        Utilizing Generative Adversarial Networks (GAN)\\[0.8em]
+        for Downscaling in General Circulation Models
+      }}
+      \vspace{2cm}
+      \textbf{\@author} % Author Name
+      \vfill
+      CEVE 543 Fall 2025 Final Project\\
+      \@date\\
+      \vspace{1cm}
+      \includegraphics[width=0.4\textwidth]{fig/Rice_University_Logo_280_Blue} % University logo
+    \end{center}
+  \end{titlepage}
+}
+\makeatother
+
+% ===========================
+% Abstract page formatting
+% ===========================
+\renewenvironment{abstract}
+  {
+    \cleardoublepage
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      \bfseries \abstractname
+    \end{center}
+    \begin{quote}
+    \noindent
+  }
+  {
+    \end{quote}
+    \vspace*{\fill}
+    \cleardoublepage
+    \pagenumbering{arabic}
+    \setcounter{page}{1}
+  }
