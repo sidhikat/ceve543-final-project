@@ -1,0 +1,583 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Utilizing Generative Adversarial Networks (GAN) for Downscaling in General Circulation Models},
+  pdfauthor={Sidhika Tripathee (EEPS) and Dongwook Kim (CEVE)},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+% format sections
+\usepackage[noindentafter,explicit]{titlesec}
+%
+\titleformat{\section}{\normalfont\upshape\bfseries}{\thesection}{0.5em}{\MakeUppercase{#1}}
+\titlespacing{\section}{0pt}{3pt}{0pt}
+%
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{#1}
+\titlespacing{\subsection}{0pt}{0em}{0em}
+%
+\titleformat{\subsubsection}{\normalfont\itshape\bfseries}{\thesubsubsection}{0.5em}{#1}
+\titlespacing{\subsubsection}{0pt}{0em}{0em}
+%
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{\theparagraph}{0.5em}{\underline{#1}}
+\titlespacing{\paragraph}{0pt}{0em}{0em}
+
+% no extra spacing between or before items of alist
+\usepackage{enumitem}
+\setlist[itemize,enumerate,description]{nosep}
+
+% remove spacing between paragraphs
+\setlength{\parskip}{0pt}
+
+% indent paragraphs except the first
+\setlength{\parindent}{1em}
+% \setlength{\parindent}{0em}
+
+% better title
+\usepackage{titling}
+\makeatletter
+\renewcommand\maketitle{
+  \begin{titlepage}
+    \begin{center}
+      \vspace*{4cm}
+
+      % {\Large \textbf{\@title}} % Thesis Title
+      {\fontsize{14.5pt}{11pt}\selectfont % fontsize
+  \textbf{
+    Real-Time Impact-Based Urban Flood Forecasting:\\[0.8em]
+    Integrating Physics-Informed Deep Learning and Decision Support Models
+  }}
+
+      \vspace{2cm}
+
+      \textbf{\@author} % Author Name
+
+      \vfill
+
+      Ph.D. Preliminary Examination\\
+      \@date\\ % Date
+
+      \vspace{1cm}
+
+
+      Department of Civil and Environmental Engineering \\
+
+      \vspace{0.5cm}
+
+      \includegraphics[width=0.4\textwidth]{fig/Rice_University_Logo_280_Blue} % University logo
+
+    \end{center}
+  \end{titlepage}
+}
+\makeatother
+
+% abstract on its own page with no page number
+\renewenvironment{abstract}
+  {
+    \cleardoublepage
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      \bfseries \abstractname
+    \end{center}
+    \begin{quote}
+    \noindent
+  }
+  {
+    \end{quote}
+    \vspace*{\fill}
+    \cleardoublepage
+    \pagenumbering{arabic}
+    \setcounter{page}{1}
+  }
+\title{Utilizing Generative Adversarial Networks (GAN) for Downscaling
+in General Circulation Models}
+\author{Sidhika Tripathee (EEPS) and Dongwook Kim (CEVE)}
+\date{November 14, 2025}
+\begin{document}
+\maketitle
+
+
+\setstretch{1.5}
+\section{1 Introduction}\label{introduction}
+
+Climate predictions are generated by General Circulation Models (GCMs),
+which simulate the global climate's response to scenarios of increased
+greenhouse gas emissions. While such data are crucial for assessing the
+climate change impacts, their spatial resolution ranges from tens to
+over 100 kilometers, which is too coarse to accurately represent
+regional climate variations or extremes. This limitation constrains the
+ability to precisely assess regional climate change impacts.
+Consequently, various methods, particularly deep learning-based
+downscaling, are increasingly employed to improve the spatial resolution
+of climate projections.
+
+\section{2 Generative Adversarial Networks
+(GANs)}\label{generative-adversarial-networks-gans}
+
+\subsection{2.1 GAN Framework}\label{gan-framework}
+
+GAN is based on game theory involving two machine learning models
+typically implemented using neural networks: the Generator (\(G\)) that
+produces data and the Discriminator (\(D\)) that distinguishes between
+real and generated data (Goodfellow et al., 2020). In a GAN, a generator
+is a model that takes a latent variable \(z\) as input and is trained to
+generate data that approximates the distribution of the training data,
+pdata\hspace{0pt} (Goodfellow, 2016). For example, in the case of
+images, it can produce images that do not exist in reality but are
+plausible. The generator tries to produce data that looks as realistic
+as possible in order to fool the discriminator, while the discriminator
+attempts to distinguish between real data and the generated fake data.
+This adversarial relationship encourages both models to improve
+simultaneously, enhancing each other's performance. The GAN architecture
+can be illustrated like Fig. 1.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{fig/fig1.png}
+
+}
+
+\caption{GAN Framework}
+
+\end{figure}%
+
+\subsection{2.2 GAN Training Process}\label{gan-training-process}
+
+The GAN framework, illustrated in Fig. 2, models a game between two
+adversarial components (Goodfellow, 2016). The process consists of two
+scenarios. In the first scenario, a sample \(x\) is randomly drawn from
+the training data distribution \(p_{\text{data}}(x)\) and input to the
+first player, the discriminator \(D\). The discriminator's objective is
+to output the probability that the input is real, assuming that half of
+the inputs are real data and the other half are generated (fake) data.
+In this context, the discriminator is trained to produce values close to
+1 for real data. In the second scenario, the second player, the
+generator \(G\), takes a latent variable \(z\) as input and produces a
+synthetic sample \(G(z)\). This generated sample is then fed to the
+discriminator, so that both models participate in the game. The
+discriminator aims to classify \(G(z)\) as fake, producing outputs close
+to 0, while the generator tries to make the same outputs approach 1,
+making the generated samples appear realistic.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{fig/fig2.png}
+
+}
+
+\caption{Adversarial Nets Framework (Goodfellow, 2016)}
+
+\end{figure}%
+
+\subsection{2.3 Mathematical Framework (Goodfellow et al.,
+2014)}\label{mathematical-framework-goodfellow-et-al.-2014}
+
+In this way, the training of a GAN can be formulated as the following
+min-max optimization problem. \[
+\min_G \max_D \; V(D, G)
+= \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)]
++ \mathbb{E}_{z \sim p_z(z)}[\log (1 - D(G(z)))]
+\]
+
+Here, the discriminator \(D\) aims to maximize this function to improve
+its classification accuracy, while the generator \(G\) aims to minimize
+it in order to fool \(D\). The function \(V(G, D)\) that \(D\) seeks to
+maximize is expressed as follows. \[
+V(G, D)
+= \int_x p_{\text{data}}(x)\,\log(D(x))\,dx
++ \int_z p_z(z)\,\log(1 - D(g(z)))\,dz
+\\
+= \int_x p_{\text{data}}(x)\,\log(D(x))
++ p_g(x)\,\log(1 - D(x))\,dx
+\]
+
+Generally, a function \(f(y) = a \log (y) + b \log (1 - y)\) attains its
+maximum for \(y \in [0, 1]\) at \(y = \frac{a}{a + b}\). Therefore, for
+a fixed \(G\), the optimal discriminator \(D\), that is, the probability
+at each \(x\) that \(x\) comes from the real data, is given by the
+following expression.
+\[D_G^*(\mathbf{x}) = \frac{p_{data}(\mathbf{x})}{p_{data}(\mathbf{x}) + p_g(\mathbf{x})}\]
+
+The function that \(G\) seeks to minimize, which is the cost function,
+can be expressed as follows. \[
+\begin{aligned}
+C(G) &= \max_D V(G, D) = V(G, D_G^*) \\
+&= \mathbb{E}_{\mathbf{x} \sim p_{data}}[\log D_G^*(\mathbf{x})] + \mathbb{E}_{\mathbf{z} \sim p_z}[\log(1 - D_G^*(G(\mathbf{z})))] \\
+&= \mathbb{E}_{\mathbf{x} \sim p_{data}}[\log D_G^*(\mathbf{x})] + \mathbb{E}_{\mathbf{x} \sim p_g}[\log(1 - D_G^*(\mathbf{x}))] \\
+&= \mathbb{E}_{\mathbf{x} \sim p_{data}}\left[\log \frac{p_{data}(\mathbf{x})}{p_{data}(\mathbf{x}) + p_g(\mathbf{x})}\right] + \mathbb{E}_{\mathbf{x} \sim p_g}\left[\log \frac{p_g(\mathbf{x})}{p_{data}(\mathbf{x}) + p_g(\mathbf{x})}\right]
+\end{aligned}
+\]
+
+Fig. 3 illustrates the training process of a GAN. If, as shown in (d),
+the generator \(G\) is trained well that the distribution of generated
+data \(p_{g}(x)\) matches the real data distribution
+\(p_{\text{data}}(x)\), then the optimal discriminator \(D^(x)\) will be
+12 for all inputs. In this situation, the discriminator cannot
+distinguish between real and fake samples. This state is referred to as
+a Nash equilibrium, indicating that the GAN has been fully optimized.
+\[C(G) = \mathbb{E}_{\mathbf{x} \sim p_{data}}[-\log 2] + \mathbb{E}_{\mathbf{x} \sim p_g}[-\log 2] = - \log 4\]
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{fig/fig3.png}
+
+}
+
+\caption{GAN Convergence Process (Goodfellow et al., 2014)}
+
+\end{figure}%
+
+\subsection{2.4 Strengths and
+Limitations}\label{strengths-and-limitations}
+
+\begin{itemize}
+\item
+  Strengths of GANs:
+\item
+  It is an implicit generative model that learns how to generate a
+  sample without needing to explicitly define a complex, potentially
+  computationally intractable, density function (avoids intractability)
+\item
+  Requires very little approximation of the true underlying generative
+  task compared to other methods that might rely on Markov chains,
+  therefore reducing error
+\item
+  Works well when there are many possible correct answers
+\item
+  Effective at classifying data, even with a few labeled inputs
+\item
+  Limitations of GANs:
+\item
+  Since it uses a game theory model, which is aimed at reaching a local
+  Nash equilibrium, it is hard to consistently and quickly reach the
+  equilibrium, with the best algorithms never converging
+\item
+  Struggles to generate discrete data because the back-propagation
+  process needed to train the generator requires gradients to propagate
+  through the discrete output
+\end{itemize}
+
+\section{3 Conditional GANs (cGANs)}\label{conditional-gans-cgans}
+
+A conditional GAN (Fig. 4) provides additional information, such as
+class labels or multimodal data, to both the generator and the
+discriminator, enabling the generation of data that satisfies specific
+conditions (Mirza and Osindero, 2014). In other words, it supplies
+explicit guidance to the generator and discriminator, allowing the data
+generation process, which originally relies solely on randomness in a
+standard GAN, to be conditioned on this extra information.
+
+The objective function of a conditional GAN can be expressed as follows.
+\[\min_G \max_D V(D, G) = \mathbb{E}_{\mathbf{x} \sim p_{data}(\mathbf{x})}[\log D(\mathbf{x}|\mathbf{y})] + \mathbb{E}_{\mathbf{z} \sim p_z(\mathbf{z})}[\log (1 - D(G(\mathbf{z}|\mathbf{y})))]\]
+
+It is similar to that of a standard GAN, but with the addition of
+conditional information \(y\). For example, the generator is trained to
+produce \(x\) that satisfies the condition \(y\).
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{fig/fig4.png}
+
+}
+
+\caption{Conditional GAN Framework}
+
+\end{figure}%
+
+\section{4 Application Example}\label{application-example}
+
+Currently, there are many regions (most in the Global South) that do not
+have access to high-resolution weather forecasts due to a lack of data
+in those areas (Field and Barros, 2014). What if there were a method
+that could downscale coarse, global forecasts and correctly capture
+climate variability and extremes, while being computationally cheap?
+
+The CorrectorGAN proposed by Price and Rasp (2022) is a type of
+conditional GAN that aims to generate high-resolution precipitation
+fields using information obtained from an ensemble of low-resolution
+global models.
+
+The cGAN is specifically designed to handle three tasks: correcting
+biases in the low-resolution inputs, super-resolving them into
+physically plausible high-resolution fields, and learning the
+variability of the true distribution to produce reliable probabilistic
+forecasts.
+
+The Generator architecture reflects these goals, featuring a Corrector
+block that generates a corrected, stochastic, low-resolution
+representation, followed by a Super-resolver block that refines this
+into a high-resolution prediction. The model is trained using
+fine-grained radar observations from the Multi-Radar/Multi-Sensor (MRMS)
+system as ground truth. Inputs are drawn from the TIGGE global ensemble
+(32km resolution) and include precipitation accumulation, total column
+water, 2m temperature, etc.
+
+In this study, low-resolution global forecasts are denoted as x,
+high-resolution observed precipitation fields as y, and latent noise as
+z. In other words, the model is trained to generate high-resolution
+samples y conditioned on low-resolution input x. This can be represented
+by the structure shown in Fig. 5.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{fig/fig5.png}
+
+}
+
+\caption{CorrectorGAN Framework}
+
+\end{figure}%
+
+First, the low-resolution forecast \(x\), serving as the condition, is
+combined with noise z and inputted into the first stage of the
+generator, called the Corrector. The output, with minimized error, is
+then passed to the next stage, the Super-resolver. In the
+Super-resolver, the low-resolution input is transformed into a
+high-resolution prediction.
+
+Evaluation demonstrated that CorrectorGAN significantly outperforms an
+interpolation baseline, a super-resolution-only GAN, and CNN-based
+univariate methods across all chosen thresholds (1mm, 5mm, 10mm, and
+30mm). Crucially, CorrectorGAN approaches the performance of the
+operational high-resolution regional model HREF. For extreme
+precipitation (10mm or 30mm thresholds), CorrectorGAN provides a
+generally more reliable forecast than HREF, matching or exceeding its
+reliability.
+
+\subsection{4.1 Strengths and
+Limitations}\label{strengths-and-limitations-1}
+
+\begin{itemize}
+\item
+  Strengths of GANs:
+\item
+  Uses label conditions to generate more specific desired outputs
+\item
+  Corrects biases from forecast models
+\item
+  Limitations of GANs:
+\item
+  Forecasts that can look ``wavy''
+\item
+  May not always be able to correct large-scale biases in initial coarse
+  forecasts
+\end{itemize}
+
+\section{5 Connections to Course
+Themes}\label{connections-to-course-themes}
+
+\begin{itemize}
+\tightlist
+\item
+  In GANs, the quality of the model's approximation to the true data
+  distribution can be analyzed using divergence measures such as the
+  Kullback-Leibler divergence or the Jensen-Shannon divergence, the
+  latter of which underlies the GAN training objective. This topic was
+  discussed in the course under Model Selection.
+\item
+  CorrectorGAN, the key example covered in the lecture, generates
+  multiple ensemble predictions to quantify uncertainty, and uncertainty
+  quantification is a core theme in the course.
+\item
+  CorrectorGAN can help improve risk assessments because it improves the
+  resolution of regional risk, allowing us to make better regional
+  predictions
+\end{itemize}
+
+\section{6 References}\label{references}
+
+\subsection{6.1 Journal Papers}\label{journal-papers}
+
+\noindent \hangindent=1.5em \hangafter=1 Field, C. B. and Barros, V. R.
+(2014). Climate change 2014--Impacts, adaptation and vulnerability:
+Regional aspects. Cambridge University Press.
+
+\noindent \hangindent=1.5em \hangafter=1 Goodfellow, I. J.,
+Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S.,
+\ldots{} \& Bengio, Y. (2014). Generative adversarial nets. Advances in
+neural information processing systems, 27.
+
+\noindent \hangindent=1.5em \hangafter=1 Goodfellow, I. (2016). Nips
+2016 tutorial: Generative adversarial networks. arXiv preprint
+arXiv:1701.00160.
+
+\noindent \hangindent=1.5em \hangafter=1 Goodfellow, I., Pouget-Abadie,
+J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., \ldots{} \& Bengio,
+Y. (2020). Generative adversarial networks. Communications of the ACM,
+63(11), 139-144.
+
+\noindent \hangindent=1.5em \hangafter=1 Mirza, M., \& Osindero, S.
+(2014). Conditional generative adversarial nets. arXiv preprint
+arXiv:1411.1784.
+
+\noindent \hangindent=1.5em \hangafter=1 Price, I., \& Rasp, S. (2022,
+May). Increasing the accuracy and resolution of precipitation forecasts
+using deep generative models. In International conference on artificial
+intelligence and statistics (pp.~10555-10571). PMLR.
+
+\subsection{6.2 Websites}\label{websites}
+
+\noindent \hangindent=1.5em \hangafter=1
+https://stevenkim1217.tistory.com/entry/\%EB\%85\%BC\%EB\%AC\%B8\%EC\%A0\%95\%EB\%A6\%AC-Conditional-GAN-Conditional-Generative-Adversarial-Nets
+
+
+
+
+\end{document}
